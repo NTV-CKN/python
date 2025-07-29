@@ -1,13 +1,17 @@
-a = input("enter value a:")
-b = input("enter value b:")
+x = input("Enter x: ")
+y = input("Enter y: ")
 
-a = float(a)
-b = float(b)
+#>=; <=; ==; !=; >; <
+#and, or, not
 
-print("{0} + {1} = {2}".format(a, b, a+b))
-print("{0} - {1} = {2}".format(a, b, a-b))
-print("{0} * {1} = {2}".format(a, b, a*b))
-print("{0} / {1} = {2}".format(a, b, a/b))
-print("{0} % {1} = {2}".format(a, b, a % b))
-print("{0} ** {1} = {2}".format(a, b, a**b))
-print("{0} // {1} = {2}".format(a, b, a//b))
+x = float(x)
+y = float(y)
+
+if (not(x == y)):
+    print("x != y")
+# elif (x > y):
+#     print("x > y") 
+# elif (x < y):
+#     print("x < y")
+else:
+    print("x == y")
