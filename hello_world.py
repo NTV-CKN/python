@@ -1,39 +1,20 @@
-import math
+list1 = []
+list2 = list()
+print("type of list1", type(list1), ", type of list2", type(list2))
 
-result = "True" if (5 > 3) else "False"  # AoThatDay
-print(result)
-
-x = input("Enter your number:")
-x = int(x)
-result = "Even" if (x % 2 == 0) else "Odd"
-print(result)
-
-if (x > 0):
-    print("positive number")
-elif (x < 0):
-    print("negative number")
+colors = ["red", "green", "orange"]
+print(colors, "index = 0", colors[0])
+print(colors[0:2])  # [x:y] => from x to y-1
+colors[2] = "yellow"
+# colors[3] = "violet"
+colors.append(123)
+colors.insert(0, "black")
+print(colors)
+colors[len(colors):] = ["sam", "blue"]
+print(colors)
+print(colors.count("red"))
+if("black" in colors):
+    colors.remove("black")
 else:
-    print("zero")
-
-a = int(input("enter a = "))
-if (a != 0):
-    b = int(input("enter b = "))
-    c = int(input("enter c = "))
-    if (a+b+c == 0):
-        print("a + b + c == 0 => x1 =", 1, ", x2 =", c/a)
-    elif (a-b+c == 0):
-        print("a-b+c==0 => x1 =", -1, ", x2 =", -c/a)
-    else:
-        delta = math.pow(b, 2) - 4*a*c
-        if (delta < 0):
-            print("no solution")
-        elif (delta == 0):
-            print("double root x1 = x2 =", -b/(2*a))
-        else:
-            print(
-                "two distinct roots, x1 =",
-                (-b - math.sqrt(delta)) / (2*a),
-                ", x2 =", (-b + math.sqrt(delta))/(2*a)
-            )
-else:
-    print("a == 0 => break")
+    print("cannot remove")
+print(colors)
