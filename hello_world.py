@@ -1,20 +1,12 @@
-list1 = []
-list2 = list()
-print("type of list1", type(list1), ", type of list2", type(list2))
+fruits = ["bananer", "apple", "sam", "blue"]
+for fruit in fruits:
+    print(fruit)
+for i in range(len(fruits)):
+    print(fruits[i])
+for i in range(10, 0, -1):
+    print(i)
 
-colors = ["red", "green", "orange"]
-print(colors, "index = 0", colors[0])
-print(colors[0:2])  # [x:y] => from x to y-1
-colors[2] = "yellow"
-# colors[3] = "violet"
-colors.append(123)
-colors.insert(0, "black")
-print(colors)
-colors[len(colors):] = ["sam", "blue"]
-print(colors)
-print(colors.count("red"))
-if("black" in colors):
-    colors.remove("black")
-else:
-    print("cannot remove")
-print(colors)
+for i in range(1, 11, 1):
+    for j in range(1, 11, 1):
+        print(i, "x", j, "=", i*j)
+    print("=================")
