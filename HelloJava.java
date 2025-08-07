@@ -1,7 +1,8 @@
+import java.util.Arrays;
+
 public class HelloJava {
     public static void main(String[] args) {
-        System.out.println(5 / 5);
-        System.out.println("5" + 5);
-        System.out.println(5 + "5");
+        String str = "INFIX";
+        System.out.println(Arrays.toString(str.split("I")));
     }
 }
