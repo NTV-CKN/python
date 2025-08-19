@@ -1,34 +1,25 @@
-sp = " "
-str1 = "Hello"
-str2 = "world"
-greeting = str1 + sp + str2
-mulLi = '''<li>
-<ol>
-<ul>
-<dl>'''
-str3 = "AHIHI\n"
-repeatStr = str3*10
+result = []
 
-print(greeting, mulLi, repeatStr, sep="\n")
-
-if str1 in "Hello world":
-    print("contain_yes".upper())
-
-infix = "INFIX"
-size = len(infix)
-print(len("INFIX"))
-while len(infix) != 0:
-    index = infix.find("I")
-    if (index != -1 and size == 1):
-        print("find I at index 0")
-        infix = ""
-    elif (index != -1 and index < size - 1):
-        print("find I at index", index, "with string curr", infix)
-        infix = infix[index + 1:size]
-    else:
-        print(infix)
+while True:
+    choice = input("Press 1 to exit\nPress 2 to convert dec to bin\n")
+    if (choice == "1"):
         break
-infix = "INFIX"
-print(infix.replace("INFIX", "XIFNI"), infix)
-print(infix.split("I"))
-print("{0} + {1} = {2}".format(1, 2, 3))
+    elif (choice == "2"):
+        dec = input("Enter your num dec ")
+        dec = int(dec)
+        if (dec <= 0):
+            print("dec cannot negative or zero")
+        else:
+            save = dec
+            result.clear()
+            print("ss", save)
+            while save != 0:
+                print("%", (save % 2), "/", (save/2))
+                result.append(save % 2)
+                save = int(save / 2)
+            resultStr = ""
+            # retrieve item in result
+            for item in range(len(result) - 1, -1, -1):
+                print("index", item, "value", result[item])
+                resultStr += str(result[item])
+            print("Result", resultStr)
