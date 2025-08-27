@@ -1,25 +1,23 @@
-result = []
+sex = ("Female", "Male")
+classroom = (1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12)
+fruit = ("Apple", "Banana", "Apple", "Orange", "Durian")
 
-while True:
-    choice = input("Press 1 to exit\nPress 2 to convert dec to bin\n")
-    if (choice == "1"):
-        break
-    elif (choice == "2"):
-        dec = input("Enter your num dec ")
-        dec = int(dec)
-        if (dec <= 0):
-            print("dec cannot negative or zero")
-        else:
-            save = dec
-            result.clear()
-            print("ss", save)
-            while save != 0:
-                print("%", (save % 2), "/", (save/2))
-                result.append(save % 2)
-                save = int(save / 2)
-            resultStr = ""
-            # retrieve item in result
-            for item in range(len(result) - 1, -1, -1):
-                print("index", item, "value", result[item])
-                resultStr += str(result[item])
-            print("Result", resultStr)
+print("Type of sex is", type(sex))
+print(classroom[0:2])
+# classroom[0] = 13 #'tuple' object does not support item assignment
+
+for x in fruit:
+    print(x)
+
+concatTuple = (1, 2, 3) + ("Demand", 4, 5)
+print(concatTuple)
+
+multipleTuple = (1, 2, 3) * 3
+print(multipleTuple)
+
+#print("max", max(concatTuple), "min", min(concatTuple)) #not supported between instances of 'str' and 'int'
+print("max", max(sex), "min", min(sex) )
+print("max", max(classroom), "min", min(classroom), sum(classroom))
+
+list = sorted(classroom, reverse=True)
+print(list)
