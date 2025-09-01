@@ -1,16 +1,26 @@
-classroom = {"Ahihi", "God", "Signaltin", "Saguration", "Depen"}
-#{"Ahihi", "Hoho", 1, "Signaltin", 2, 3, 4, "Huhu",5, 6, 7, 8, 9, 10, 11, 12}
-print((classroom))
+import random
 
-for x in classroom:
-    print(x)
+drawBox = set()
 
-classroom.add("Hi")
-classroom.update([13, "Hello", "Hello"])
-print((classroom))
-print(classroom.remove("Hello"), classroom)
-print((classroom).discard("Hello"), classroom) #Skip
-print(classroom.pop(), classroom)
-print(classroom[2])
-del classroom
-print(classroom) #not defined
+while True:
+    print("<=================================>",
+          "Press 0 to end", "Press 1 to add a new phone number to the prize draw box",
+          "Press 2 to remove a phone number from the prize draw box", "Press 3 to random",
+          "Press any number to show draw box",
+          sep="\n")
+    choose = int(input("Your choose: "))
+    if (choose == 0):
+        break
+    elif (choose == 1):
+        phoneNum = input("Enter your phone number: ")
+        drawBox.add(phoneNum)
+    elif (choose == 2):
+        phoneNum = input("Enter your phone number: ")
+        drawBox.remove(phoneNum)
+    elif (choose == 3):
+        listBox = list(drawBox)
+        result = listBox[random.randint(0, len(listBox) - 1)]
+        drawBox.discard(result)
+        print("The result of random is: ", result)
+    else:
+        print(drawBox)
