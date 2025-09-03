@@ -1,43 +1,108 @@
-dict = {}
+def greeting1(fullName):
+    print("Hello ", fullName, "!", sep="")
 
-while True:
-    print(
-        "<=============================>",
-        "Press 1 to add a new word",
-        "Press 2 to search word",
-        "Press 3 to update the meaning of a word",
-        "Press 4 to remove a word",
-        "Press 5 to clear all",
-        "Press 6 to show all",
-        "Press 7 to exit",
-        "<===============================>",
-        sep="\n"
-    )
-    choose = int(input("Your choose: "))
-    if (choose == 1):
-        key = input("Your word: ")
-        dict[key] = input("Meaning: ")
-    elif (choose == 6):
-        for word, mean in dict.items():
-            print(word, ": ", mean)
-    elif (choose == 2):
-        search = input("Searching: ")
-        print("Your result: ", dict[search])
-    elif (choose == 3):
-        searching = input("Your word: ")
-        if (dict.get(searching) is None):
-            print("Cannot found!")
+
+def greeting2(**fullName):
+    print(fullName["middleName"], fullName["firstName"],
+          fullName["lastName"], sep="\n")
+    for key, value in fullName.items():
+        print("Key:", key, " - value:", value)
+
+
+def sum(*numbers):  # numbers is tuple
+    result = 0
+    for number in numbers:
+        result += number
+    print("*numbers:", numbers, "\nSum is:", result)
+
+
+def fibonacci(number):
+    if (number == 0 or number == 1):
+        return number
+    return fibonacci(number - 1) + fibonacci(number - 2)
+
+
+def gcd(a, b):
+    if (a == 0 and b == 0):
+        return None
+    if (a == 0):
+        return b
+    if (b == 0):
+        return a
+
+    saveA = a
+    saveB = b
+    if (a < 0):
+        saveA *= -1
+    if (b < 0):
+        saveB *= -1
+
+    if (saveA > saveB):
+        return solve(saveB, saveA)
+    elif (saveA < saveB):
+        return solve(saveA, saveB)
+    else:
+        return saveA
+
+
+def gcd2(a, b):
+    a, b = abs(a), abs(b)
+    if a == 0 and b == 0:
+        return None
+    if a == 0:
+        return b
+    if b == 0:
+        return a
+    while a != b:
+        if a > b:
+            a -= b
         else:
-            means = input("Your update: ")
-            dict[searching] = means
-    elif (choose == 4):
-        searching = input("Your word: ")
-        if (dict.get(searching) is None):
-            print("Cannot found!")
-        else:
-            dict.pop(searching)
-            means = print("Remove successfully!")
-    elif (choose == 5):
-        dict.clear()
-    elif (choose == 7):
-        break
+            b -= a
+    return a
+
+
+def solve(endPoint, number):
+    for i in range(endPoint, 0, -1):
+        if ((number % i) == 0 and (endPoint % i) == 0):
+            return i
+    return 0
+
+
+greeting1("Nguyen Truong Vu")
+
+greeting2(middleName="Truong", lastName="Vu", firstName="Nguyen")
+
+sum(1, 2, 3, 4, 5, 6, 7, 8)
+
+print(fibonacci(0))
+print(fibonacci(1))
+print(fibonacci(6))
+print(fibonacci(9))
+
+print(gcd(8, 0))       # == 8
+print(gcd(0, 0))       # == None
+print(gcd(0, 8))       # == 8
+print(gcd(6, 9))       # == 3
+print(gcd(10, 5))      # == 5
+print(gcd(7, 13))      # == 1
+print(gcd(-12, 18))    # == 6
+print(gcd(12, -18))    # == 6
+print(gcd(-12, -18))   # == 6
+print(gcd(123456, 789012))  # == 12
+print(gcd(1000000000, 500000000))  # == 500000000
+print(gcd(35, 77))  # == 7
+
+print("gcd2")
+
+print(gcd2(8, 0))       # == 8
+print(gcd2(0, 0))       # == None
+print(gcd2(0, 8))       # == 8
+print(gcd2(6, 9))       # == 3
+print(gcd2(10, 5))      # == 5
+print(gcd2(7, 13))      # == 1
+print(gcd2(-12, 18))    # == 6
+print(gcd2(12, -18))    # == 6
+print(gcd2(-12, -18))   # == 6
+print(gcd2(123456, 789012))  # == 12
+print(gcd2(1000000000, 500000000))  # == 500000000
+print(gcd2(35, 77))     # == 7
