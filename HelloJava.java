@@ -4,11 +4,10 @@ import java.util.List;
 
 public class HelloJava {
     public static void main(String[] args) {
-        String str = "INFIX";
-        System.out.println(Arrays.toString(str.split("I")));
+        System.out.println("scs.e".endsWith("."));
     }
-    public List<? extends Object> list() {
-         return new ArrayList<HelloJava>();
-        //return new ArrayList<Object>();
-    }
+    // public List<Object> list() {
+    //      return new ArrayList<HelloJava>();
+    //     //return new ArrayList<Object>();
+    // }
 }
