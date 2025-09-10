@@ -1,25 +1,35 @@
-plusNumbers = lambda *numbers: scanAndPlus(numbers)
-isOddNumber = lambda number: (number % 2) == 1
+from dataclasses import dataclass
 
 
-def power(a):
-    return lambda b: b**a
+@dataclass  # use this annotation, it will generate __eq__, __init__,...
+class SimpleClass:
+    i = 9
 
-power3 = power(3)
-power2 = power(2)
+    def __init__(self, fullName, isCreateAge):
+        if (isCreateAge):
+            self.age = 19
+        self.__fullName = fullName
+        self.__address = "Mai Chi Tho"
 
-def scanAndPlus(numbers):
-    result = 0
-    for number in numbers:
-        result += number
-    return result
+    def greeting(self):
+        print("Hello", self.__fullName)
+
+    @staticmethod
+    def printGreeting():
+        print("Hi there, I'm a static method")
 
 
-print("Number = 9", isOddNumber(9))
-print("Number = 2", isOddNumber(2))
-print("Number = 0", isOddNumber(0))
+SimpleClass.printGreeting
+print(SimpleClass.i)
 
-print("plus numbers 1 2 3 4 5 6 7 8 = ", plusNumbers(1, 2, 3, 4, 5, 6, 7, 8))
+simple1 = SimpleClass("Nguyen Truong Vu", False)
+simple1.greeting()
+simple1.printGreeting()
 
-print("7^2 = ", power2(7))
-print("2^3 = ", power3(2))
+simple2 = SimpleClass("Nguyen Truong Vu", False)
+print(simple1, simple2, simple1 == simple2, simple1 is simple2)
+
+simple3 = SimpleClass("Nguyen Truong Vu", True)
+# print(simple1.age, simple3.age) #=> AttributeError
+ageOfSimple = getattr(simple1, "age", "Instance of simple1 is not contain age")
+print(ageOfSimple, simple3.age)
